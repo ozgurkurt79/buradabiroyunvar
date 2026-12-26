@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Burada Bir Oyun Var — Günlük Türkçe Zekâ ve Kelime Oyunları</title>
+  <meta name="description" content="Her gün Türkiye saatiyle yenilenen 5 ücretsiz Türkçe oyun: Alarm Kartı, Bağlantı Kur, Sayı Avı, Günün 5'lisi ve Şeker Patlat. Puan kazan, maskeli genel sıralamada yerini al, serini koru!">
+  <meta name="theme-color" content="#fff8ee">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.buradabiroyunvar.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Burada Bir Oyun Var">
+  <meta property="og:title" content="Burada Bir Oyun Var — Günlük Türkçe Zekâ ve Kelime Oyunları">
+  <meta property="og:description" content="Her gün 5 yeni Türkçe oyun: Alarm Kartı, Bağlantı Kur, Sayı Avı, Günün 5'lisi ve Şeker Patlat.">
+  <meta property="og:url" content="https://www.buradabiroyunvar.com/">
+  <meta property="og:image" content="https://www.buradabiroyunvar.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('bbov:theme');
+        if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/" aria-label="Burada Bir Oyun Var ana sayfa">
+        <img src="assets/favicon.svg" alt="" width="36" height="36">
+        <span class="brand-text">Burada Bir <em>Oyun</em> Var</span>
+      </a>
+      <nav class="topnav" aria-label="Oyunlar">
+        <a href="#/" data-nav="home">Ana Sayfa</a>
+        <a href="#/alarm-karti" data-nav="alarm">Alarm Kartı</a>
+        <a href="#/baglanti-kur" data-nav="baglanti">Bağlantı Kur</a>
+        <a href="#/sayi-avi" data-nav="sayi">Sayı Avı</a>
+        <a href="#/gunun-beslisi" data-nav="besli">Günün 5'lisi</a>
+        <a href="#/seker-patlat" data-nav="seker">Şeker Patlat</a>
+        <a href="#/siralama" data-nav="siralama">🏆 Sıralama</a>
+      </nav>
+      <div class="top-actions">
+        <a class="icon-btn nav-lb-mobile" href="#/siralama" data-nav="siralama" aria-label="Sıralama" title="Sıralama">🏆</a>
+        <div class="acct" id="acct"></div>
+        <button class="icon-btn" id="btn-stats" type="button" aria-label="İstatistikler" title="İstatistikler">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 20h3V10H4v10zm6.5 0h3V4h-3v16zM17 20h3v-7h-3v7z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-help" type="button" aria-label="Nasıl oynanır" title="Nasıl oynanır">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm2.07-7.75-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-theme" type="button" aria-label="Koyu temaya geç" title="Tema">
+          <svg class="i-moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12.3 2a10 10 0 1 0 9.7 12.6A8 8 0 0 1 12.3 2z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5 1.5 3h-3L12 2zm0 20-1.5-3h3L12 22zM2 12l3-1.5v3L2 12zm20 0-3 1.5v-3L22 12zM4.9 4.9l3.2 1.1-2.1 2.1-1.1-3.2zm14.2 14.2-3.2-1.1 2.1-2.1 1.1 3.2zM4.9 19.1l1.1-3.2L8.1 18l-3.2 1.1zM19.1 4.9 18 8.1 15.9 6l3.2-1.1z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="app" tabindex="-1"></main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Burada Bir Oyun Var · Günlük Türkçe bulmacalar</span>
+      <span class="footer-links">
+        <button type="button" class="link-btn" data-open="help">Nasıl oynanır?</button>
+        <button type="button" class="link-btn" data-open="about">Hakkında</button>
+      </span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="modal" class="modal" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 id="modal-title"></h2>
+      <button type="button" class="icon-btn" id="modal-close" aria-label="Kapat">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </dialog>
+
+  <script src="data/games-data.js"></script>
+  <script src="assets/alarm.js"></script>
+  <script src="assets/seker.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/account.js"></script>
+</body>
+</html>
