@@ -1,0 +1,75 @@
+// Burada Bir Oyun Var: uygulamanın giriş noktası.
+import { GAMES, gameByRoute } from './core/config.js';
+import { istanbulDate, countdown } from './core/time.js';
+import { initApi, onChange } from './core/api.js';
+import { start, current, href } from './core/router.js';
+import { setMeta } from './core/meta.js';
+import { initModal, toast, $, $$ } from './core/ui.js';
+import { renderAccountButton } from './ui/account.js';
+import { showHelp, showAbout } from './ui/help.js';
+import { showStats } from './ui/stats.js';
+import { renderHome, refreshHome } from './pages/home.js';
+import { renderLeaderboard, refreshLeaderboard } from './pages/leaderboard.js';
+import { play, leaveGame, currentSession } from './games/shell.js';
+import { initLegacy, enterLegacy, leaveLegacy } from './games/legacy.js';
+import baglanti from './games/baglanti.js';
+import sayi from './games/sayi.js';
+import besli from './games/besli.js';
+
+const SMALL = { baglanti, sayi, besli };
+const app = $('#app');
+let route = null, today = istanbulDate();
+
+function show({ route: r, query }) {
+  route = r;
+  setMeta(r);
+  const g = gameByRoute(r);
+  $$('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === (g ? g.id : r || 'home')));
+  leaveLegacy(); leaveGame();
+  if (g && SMALL[g.id]) play(app, SMALL[g.id]);
+  else if (g && enterLegacy(g.id, query)) { /* Alarm Kartı / Şeker Patlat */ }
+  else if (r === 'siralama') renderLeaderboard(app);
+  else renderHome(app);
+  window.scrollTo(0, 0);
+}
+
+// Tema
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('bbov:theme', t); } catch (e) {}
+  const m = $('meta[name="theme-color"]'); if (m) m.content = t === 'dark' ? '#17142a' : '#ffd23f';
+  $('#btn-theme').setAttribute('aria-label', t === 'dark' ? 'Açık temaya geç' : 'Koyu temaya geç');
+}
+$('#btn-theme').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+
+// Menü bağlantılarını o anki adres biçimine çevir (önizlemede #oyun, canlıda /oyun)
+$$('a[data-nav]').forEach(a => { const id = a.dataset.nav, g = GAMES.find(x => x.id === id); a.href = href(g ? g.route : id === 'home' ? '' : id); });
+initModal();
+$('#btn-stats').addEventListener('click', () => showStats());
+$('#btn-help').addEventListener('click', () => { const g = gameByRoute(route); showHelp(g ? g.id : 'home'); });
+$$('[data-open]').forEach(b => b.addEventListener('click', () => b.dataset.open === 'about' ? showAbout() : showHelp('home')));
+
+// Sunucu bilgisi gelince ilgili parçaları tazele
+onChange(() => {
+  renderAccountButton();
+  if (route === 'siralama') refreshLeaderboard();
+  else if (!route) refreshHome();
+});
+
+// Geri sayım ve gece yarısı yenilemesi
+setInterval(() => {
+  const d = istanbulDate();
+  if (d !== today) { today = d; show(current()); toast('Yeni günün bulmacaları hazır! 🎉'); return; }
+  const t = countdown();
+  $$('.countdown-val').forEach(el => { el.textContent = t; });
+}, 1000);
+
+renderAccountButton();
+if (!window.OYUN_VERISI) app.innerHTML = '<div class="wrap"><p>Oyun verileri yüklenemedi. Sayfayı yenilemeyi dene.</p></div>';
+else {
+  initLegacy();
+  start(show);
+  initApi();
+}
+window.BBOV_APP = { currentSession };

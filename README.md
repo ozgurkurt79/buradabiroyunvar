@@ -1,8 +1,19 @@
-# Burada Bir Oyun Var
+# Burada Bir Oyun Var — yeni sürüm
 
 https://www.buradabiroyunvar.com — günlük Türkçe zekâ ve kelime oyunları.
 
-Bu dal (`main`), 26 Aralık 2026'da yüklenen orijinal ön yüz kodunu olduğu gibi saklar.
-Yeni tasarım ve yeniden yazılmış sürüm `yeni-surum` dalındadır.
+## Yapı
+- `index.html` — tek sayfa, gerçek adresler (/baglanti-kur, /siralama …)
+- `assets/js/` — ES modülleri, derleme adımı yok
+  - `core/` ayarlar, zaman, kayıt, API, yönlendirme
+  - `games/` Bağlantı Kur, Sayı Avı, Günün 5'lisi ve ortak oyun kabuğu
+  - `pages/` ana sayfa ve sıralama
+  - `ui/` hesap, yardım, istatistik
+- `assets/legacy/` Alarm Kartı ve Şeker Patlat motorları (değiştirilmedi)
+- `data/games-data.js` bulmaca verileri
+- `assets/css/`, `assets/fonts/` yeni tasarım (Baloo 2 + Nunito, OFL)
 
-`/api` Worker kodu bu depoda değildir.
+## Yayına almadan önce
+- Eski sitedeki `assets/alarm/` klasörünü ve paylaşım görselini (og-image) ekle.
+- Sunucu bilinmeyen adreslerde `index.html` döndürmeli (şu an öyle).
+- `/api` Worker'ı değişmez. Puan kayıtları (`bbov:` anahtarları) eski siteyle uyumludur.
