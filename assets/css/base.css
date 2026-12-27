@@ -48,10 +48,10 @@ button { font: inherit; color: inherit; }
 .top { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 2.5px solid var(--line); }
 :root[data-theme="dark"] .top { border-bottom-color: var(--line2); }
 .top-in { display: flex; align-items: center; gap: 10px; min-height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--head); font-weight: 800; font-size: 1.25rem; white-space: nowrap; color: var(--ink); }
+.brand { flex: none; display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--head); font-weight: 800; font-size: 1.25rem; white-space: nowrap; color: var(--ink); }
 .brand em { font-style: normal; color: var(--coral); }
 .nav { display: none; gap: 2px; margin-left: auto; }
-.nav a { text-decoration: none; padding: 8px 11px; border-radius: 999px; font-weight: 800; font-size: .93rem; color: var(--muted); white-space: nowrap; }
+.nav a { text-decoration: none; padding: 8px 8px; border-radius: 999px; font-weight: 800; font-size: .93rem; color: var(--muted); white-space: nowrap; }
 .nav a:hover { color: var(--ink); background: var(--soft); }
 .nav a.active { background: var(--ink); color: var(--bg); }
 .actions { display: flex; align-items: center; gap: 2px; margin-left: auto; }
