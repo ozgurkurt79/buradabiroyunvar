@@ -74,6 +74,12 @@ export function renderHome(app) {
     <div class="card-body"><h2>${g.name}</h2><p>${g.desc}</p><div class="card-meta">${BADGE[status(g.id, today)]}<span class="chip">#${no}</span></div></div>
   </a>`).join('')}
 </section>
+<section class="wrap">
+  <a class="panel dk-promo" href="${href('dokuz-kapi')}">
+    <svg viewBox="0 0 64 64" aria-hidden="true">${[0, 1, 2].map(y => [0, 1, 2].map(x => `<rect x="${5 + x * 19}" y="${3 + y * 20}" width="15" height="18" rx="3.5" fill="${['#fff', '#ffd23f', '#ff4f5e', '#7fb2ff'][(x + y * 2) % 4]}" stroke="#1d1a2f" stroke-width="2.5"/>`).join('')).join('')}</svg>
+    <div><h2>Dokuz Kapı <span class="badge badge-new">Yeni</span></h2><p>Büyük mü, küçük mü? Kart tahmin oyunu; tek başına ya da oda koduyla 2–6 kişi.</p></div>
+  </a>
+</section>
 <section class="wrap home-row">
   <div class="panel lb-panel">
     <div class="panel-head"><div><h2>🏆 Genel sıralama</h2><p class="muted">Günün bulmacalarından puan topla, sıralamada yerini gör.</p></div><a class="btn btn-primary" href="${href('siralama')}">Sıralamayı gör →</a></div>

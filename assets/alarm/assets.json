@@ -1,0 +1,19 @@
+{
+  "character": {
+    "idle": false,
+    "drink": false,
+    "burp": false
+  },
+  "sfx": {
+    "sodaOpen": false,
+    "burps": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  }
+}

@@ -6,15 +6,15 @@
   var F = '........';
   function map() { var a = Array.prototype.slice.call(arguments); while (a.length < 8) a.push(F); return a; }
 
-  var AREAS = ['Şeker Bahçesi', 'Balon Meydanı', 'Buz Diyarı', 'Gökkuşağı Tepesi'];
+  var AREAS = ['Meyve Bahçesi', 'Balon Meydanı', 'Buz Diyarı', 'Gökkuşağı Tepesi'];
 
   var LEVELS = [
-    // Şeker Bahçesi: temel hedefler
-    { m: 20, c: 4, score: 4000, tip: 'Üç aynı şekeri yan yana getir. Hedef puana ulaş!' },
-    { m: 20, c: 5, collect: { 0: 18 }, tip: 'Üstte istenen şekerleri patlat.' },
-    { m: 22, c: 5, collect: { 2: 20, 4: 20 }, tip: '4\'lü eşleşme çizgili şeker yapar: bütün sırayı siler.' },
-    { m: 22, c: 5, score: 8000, tip: 'L ya da T şekli bomba şeker yapar.' },
-    { m: 22, c: 5, collect: { 3: 24, 1: 24 }, tip: '5\'li eşleşme gökkuşağı şekeri yapar. Bir şekerle takas et!' },
+    // Meyve Bahçesi: temel hedefler
+    { m: 20, c: 4, score: 4000, tip: 'Üç aynı meyveyi yan yana getir. Hedef puana ulaş!' },
+    { m: 20, c: 5, collect: { 0: 18 }, tip: 'İstenen meyveleri patlat.' },
+    { m: 22, c: 5, collect: { 2: 20, 4: 20 }, tip: '4\'lü eşleşme çizgili meyve yapar: bütün sırayı siler.' },
+    { m: 22, c: 5, score: 8000, tip: 'L ya da T şekli bomba meyve yapar.' },
+    { m: 22, c: 5, collect: { 3: 24, 1: 24 }, tip: '5\'li eşleşme gökkuşağı çiçeği yapar. Bir meyveyle takas et!' },
     // Balon Meydanı
     { m: 22, c: 5, balloon: true, tip: 'Balonun hemen yanında eşleşme yap, balon patlasın!', map: map(F, F, F, '..bbbb..', '..bbbb..') },
     { m: 22, c: 5, balloon: true, map: map(F, F, F, F, F, F, 'bbbbbbbb') },
@@ -22,7 +22,7 @@
     { m: 24, c: 5, balloon: true, collect: { 0: 20 }, map: map(F, F, 'b.b..b.b', F, 'b.b..b.b') },
     { m: 24, c: 5, balloon: true, tip: 'Büyük balonlar iki patlama ister.', map: map(F, F, F, '...BB...', '..BBBB..', '...BB...') },
     // Buz Diyarı
-    { m: 24, c: 5, ice: true, tip: 'Buzun üstündeki şekerleri patlat, buz kırılsın.', map: map(F, F, '..iiii..', '..iiii..', '..iiii..', '..iiii..') },
+    { m: 24, c: 5, ice: true, tip: 'Buzun üstündeki meyveleri patlat, buz kırılsın.', map: map(F, F, '..iiii..', '..iiii..', '..iiii..', '..iiii..') },
     { m: 24, c: 5, ice: true, map: map(F, F, F, F, F, 'iiiiiiii', 'iiiiiiii', 'iiiiiiii') },
     { m: 24, c: 5, ice: true, map: map('##....##', '#......#', F, '...ii...', '..iiii..', '.iiiiii.', '#.iiii.#', '##.ii.##') },
     { m: 26, c: 5, ice: true, balloon: true, map: map(F, F, '.ibbbbi.', '.i....i.', '.i....i.', '.iiiiii.') },
@@ -31,7 +31,7 @@
     { m: 24, c: 5, collect: { 0: 25, 4: 25 }, score: 5000, map: map('#......#', F, F, '...##...', '...##...', F, F, '#......#') },
     { m: 26, c: 5, balloon: true, map: map('...##...', '...##...', F, 'bbbbbbbb', F, 'BB....BB') },
     { m: 28, c: 5, ice: true, map: map('I......I', '.i....i.', '..i..i..', '...II...', '...II...', '..i..i..', '.i....i.', 'I......I') },
-    { m: 26, c: 6, collect: { 1: 22, 2: 22, 4: 22 }, tip: 'Artık altı renk var. İki özel şekeri birbiriyle takas et!' },
+    { m: 26, c: 6, collect: { 1: 22, 2: 22, 4: 22 }, tip: 'Artık altı renk var. İki özel meyveyi birbiriyle takas et!' },
     { m: 28, c: 5, ice: true, balloon: true, map: map(F, F, 'xx....xx', F, '..xxxx..', F, 'ii....ii', 'ii....ii') }
   ];
 

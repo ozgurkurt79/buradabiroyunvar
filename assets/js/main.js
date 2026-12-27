@@ -19,6 +19,7 @@ import { initLegacy, enterLegacy, leaveLegacy } from './games/legacy.js';
 import baglanti from './games/baglanti.js';
 import sayi from './games/sayi.js';
 import besli from './games/besli.js';
+import { renderKapi, leaveKapi } from './games/kapi.js';
 
 const SMALL = { baglanti, sayi, besli };
 const app = $('#app');
@@ -29,10 +30,11 @@ function show({ route: r, query }) {
   setMeta(r);
   const g = gameByRoute(r);
   $$('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === (g ? g.id : r || 'home')));
-  leaveLegacy(); leaveGame();
+  leaveLegacy(); leaveGame(); leaveKapi();
   const tarih = new URLSearchParams(query).get('tarih');
   if (g && SMALL[g.id]) play(app, SMALL[g.id], isArchiveDate(tarih) ? { archive: tarih } : {});
   else if (g && enterLegacy(g.id, query)) { /* Alarm Kartı / Şeker Patlat */ }
+  else if (r === 'dokuz-kapi') renderKapi(app, query);
   else if (r === 'siralama') renderLeaderboard(app);
   else if (r === 'arsiv') renderArchive(app, query);
   else renderHome(app);

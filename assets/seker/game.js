@@ -149,18 +149,23 @@
   function thresholds() { return G.mode === 'daily' ? STARS : [1, G.level.stars[0], G.level.stars[1]]; }
 
   function hud() {
-    var h = '<div class="sk-hud"><div class="sk-moves"><span>Hamle</span><b id="sk-moves">' + shown.moves + '</b></div>';
+    var h = '<div class="sk-hud"><div class="sk-mascot" id="sk-mascot">' + ART.mascot() + '</div>';
     if (G.mode === 'daily') {
-      h += '<div class="sk-mid"><div class="sk-scoreline"><span>Puan</span><b id="sk-score">' + fmt(shown.score) + '</b></div>' + starBar() + '</div>' +
-        '<div class="sk-target"><span>Hedef 2★</span><b>' + fmt(STARS[1]) + '</b></div>';
+      h += '<div class="sk-mid"><div class="sk-scoreline"><span>Puan</span><b id="sk-score">' + fmt(shown.score) + '</b></div>' + starBar() +
+        '<span>Hedef 2★: ' + fmt(STARS[1]) + '</span></div>';
     } else {
-      h += '<div class="sk-mid"><div class="sk-goals" id="sk-goals">' + goalList().map(function (g, i) {
+      h += '<div class="sk-mid"><span>Hedefler</span><div class="sk-goals" id="sk-goals">' + goalList().map(function (g, i) {
         var left = goalLeft(g);
         return '<div class="sk-goal' + (left <= 0 ? ' done' : '') + '" data-goal="' + i + '" title="' + esc(goalName(g)) + '">' + goalIcon(g) + '<b>' + (left <= 0 ? '✓' : fmt(left)) + '</b></div>';
-      }).join('') + '</div></div>' +
-        '<div class="sk-target"><span>Puan</span><b id="sk-score">' + fmt(shown.score) + '</b></div>';
+      }).join('') + '</div><span>Puan: <i id="sk-score">' + fmt(shown.score) + '</i></span></div>';
     }
-    return h + '</div>';
+    return h + '<div class="sk-moves"><span>Hamle</span><b id="sk-moves">' + shown.moves + '</b></div></div>';
+  }
+  function cheer(mood) {
+    var m = $('sk-mascot'); if (!m) return;
+    clearTimeout(cheer.t);
+    m.classList.remove('happy', 'sad'); void m.offsetWidth; m.classList.add(mood);
+    if (mood === 'happy') cheer.t = setTimeout(function () { m.classList.remove('happy'); }, 900);
   }
   function starBar() {
     var th = thresholds(), top = th[2];
@@ -179,11 +184,11 @@
       '<button type="button" class="btn btn-ghost btn-sm" id="sk-hint">💡 İpucu</button>' +
       (G.mode === 'free' ? '<button type="button" class="btn btn-ghost btn-sm" id="sk-restart" aria-label="Bölümü yeniden başlat" title="Yeniden başlat">↺</button>' : '') +
       '</div>';
-    var inner = hud() +
-      '<div class="sk-stage" id="sk-stage"><div class="sk-board" id="sk-board" role="grid" tabindex="0" aria-label="Şeker tahtası. Ok tuşlarıyla gez, Enter ile seç, sonra ok tuşuyla yer değiştir."></div>' +
+    var inner = '<div class="sk-play">' + hud() +
+      '<div class="sk-stage" id="sk-stage"><div class="sk-board" id="sk-board" role="grid" tabindex="0" aria-label="Meyve tahtası. Ok tuşlarıyla gez, Enter ile seç, sonra ok tuşuyla yer değiştir."></div>' +
       '<canvas class="sk-canvas" id="sk-canvas" aria-hidden="true"></canvas><div class="sk-over" id="sk-over" aria-live="polite"></div></div>' +
-      tools +
-      (G.mode === 'daily' && !G.finished && !G.movesUsed ? '<p class="sk-tip">Şekeri komşusuna doğru kaydır. 4\'lü, L ve 5\'li eşleşmeler özel şeker yapar.</p>' : '') +
+      tools + '</div>' +
+      (G.mode === 'daily' && !G.finished && !G.movesUsed ? '<p class="sk-tip">Meyveyi komşusuna doğru kaydır. 4\'lü, L ve 5\'li eşleşmeler özel meyve yapar.</p>' : '') +
       '<div id="sk-result"></div>';
     app().innerHTML = shell(inner);
     bindHead();
@@ -210,7 +215,7 @@
   /* ---------- Tahta ---------- */
   function pos(r, c) { return 'translate(' + (c * 100) + '%,' + (r * 100) + '%)'; }
   function label(p, r, c) {
-    var n = p.sp === 'bl' ? 'Balon' : p.sp === 'rb' ? 'Gökkuşağı şekeri' : ART.NAMES[p.t] + (p.sp === 'sh' || p.sp === 'sv' ? ' (çizgili)' : p.sp === 'bw' ? ' (bomba)' : '');
+    var n = p.sp === 'bl' ? 'Balon' : p.sp === 'rb' ? 'Gökkuşağı çiçeği' : ART.NAMES[p.t] + (p.sp === 'sh' || p.sp === 'sv' ? ' (çizgili)' : p.sp === 'bw' ? ' (bomba)' : '');
     return n + ', satır ' + (r + 1) + ', sütun ' + (c + 1) + (G.S.ice[r][c] ? ', buzlu' : '');
   }
   function place(el, r, c) { el.style.transform = pos(r, c); el.setAttribute('data-r', r); el.setAttribute('data-c', c); }
@@ -234,6 +239,10 @@
     var b = $('sk-board'), S = G.S;
     ART.defs();
     b.innerHTML = '';
+    for (var er = 0; er < N; er++) for (var ec = 0; ec < N; ec++) {
+      if (S.hole[er][ec]) continue;
+      var edge = document.createElement('div'); edge.className = 'sk-edge'; edge.style.transform = pos(er, ec); b.appendChild(edge);
+    }
     for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) {
       if (S.hole[r][c]) continue;
       var bg = document.createElement('div');
@@ -362,6 +371,7 @@
         });
         if (step.cleared.length) {
           FX.play('pop', step.cascade);
+          if (step.cascade >= 2 || step.cleared.length >= 5) cheer('happy');
           var n = step.cleared.length;
           floatScore(Math.round(sumR / n), Math.round(sumC / n), step.gained, step.gained >= 500);
           if (!step.label && step.cascade >= 2) {
@@ -502,7 +512,7 @@
     var board = $('sk-board');
     var chain = Promise.resolve();
     if (G.mode === 'free' && G.won) {
-      praise('Bölüm tamam!', 'win');
+      praise('Bölüm tamam!', 'win'); cheer('happy');
       FX.play('win'); FX.buzz([20, 60, 20]); fx.confetti();
       chain = sleep(900).then(function () {
         if (tok !== token || !G.party || !G.party.length) return;
@@ -513,6 +523,7 @@
     } else {
       var good = G.mode === 'daily' && starsFor(G.score) >= 1;
       praise(G.mode === 'daily' ? 'Hamleler bitti!' : 'Hamle kalmadı', good ? 'win' : '');
+      cheer(good ? 'happy' : 'sad');
       FX.play(good ? 'win' : 'lose'); if (good) fx.confetti();
       chain = sleep(700);
     }
@@ -650,7 +661,7 @@
     if (hm) hm.addEventListener('click', function () {
       if (busy || G.finished || G.intro) return;
       if (!hammerOn && progress().hammers <= 0) return toast('Tokmağın kalmadı. Bir bölümü 3 yıldızla bitir, yenisini kazan!');
-      setHammer(!hammerOn); if (hammerOn) toast('Tokmakla patlatmak istediğin şekere dokun. Hamle harcanmaz.');
+      setHammer(!hammerOn); if (hammerOn) toast('Tokmakla patlatmak istediğin meyveye dokun. Hamle harcanmaz.');
     });
     var mp = $('sk-tomap'); if (mp) mp.addEventListener('click', openMap);
     var rs = $('sk-restart'); if (rs) rs.addEventListener('click', function () { token++; busy = false; startLevel(G.level.n); saveState(); render(); });

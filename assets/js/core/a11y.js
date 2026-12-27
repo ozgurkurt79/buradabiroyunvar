@@ -17,7 +17,7 @@ export function showA11y() {
 }
 
 // Izgaralarda ok tuşlarıyla odak taşıma
-const GRIDS = '.bk-grid, .sy-tiles, .sy-ops, .q-opts, .arc-games';
+const GRIDS = '.bk-grid, .sy-tiles, .sy-ops, .q-opts, .arc-games, .dk-grid';
 function cols(el) {
   const t = getComputedStyle(el).gridTemplateColumns;
   const n = t && t !== 'none' ? t.split(' ').filter(Boolean).length : 0;

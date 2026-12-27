@@ -12,9 +12,10 @@ https://www.buradabiroyunvar.com — günlük Türkçe zekâ ve kelime oyunları
 - `assets/legacy/` Alarm Kartı motoru (değiştirilmedi)
 - `assets/seker/` Şeker Patlat: kurallar, bölümler, çizimler, ses/efekt, ekran
 - `data/games-data.js` bulmaca verileri
+- Dokuz Kapı: `assets/js/games/kapi.js`, `kapi-rules.js`, `assets/css/kapi.css` (oda sunucusu bu depoda değil)
 - `assets/css/`, `assets/fonts/` yeni tasarım (Baloo 2 + Nunito, OFL)
 
 ## Yayına almadan önce
-- Eski sitedeki `assets/alarm/` klasörünü ve paylaşım görselini (og-image) ekle.
+- Paylaşım görseli `assets/og-image.png` canlı sitede var ama bu depoda yok; yayın paketine eklenmeli.
 - Sunucu bilinmeyen adreslerde `index.html` döndürmeli (şu an öyle).
 - `/api` Worker'ı değişmez. Puan kayıtları (`bbov:` anahtarları) eski siteyle uyumludur.
