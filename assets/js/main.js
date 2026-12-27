@@ -10,7 +10,11 @@ import { showHelp, showAbout } from './ui/help.js';
 import { showStats } from './ui/stats.js';
 import { renderHome, refreshHome } from './pages/home.js';
 import { renderLeaderboard, refreshLeaderboard } from './pages/leaderboard.js';
-import { play, leaveGame, currentSession } from './games/shell.js';
+import { play, leaveGame, currentSession, isArchiveDate } from './games/shell.js';
+import { renderArchive } from './pages/archive.js';
+import { initA11y, showA11y } from './core/a11y.js';
+import { initAnalytics } from './core/analytics.js';
+import { initInstall, installNow, refreshInstallButton } from './ui/install.js';
 import { initLegacy, enterLegacy, leaveLegacy } from './games/legacy.js';
 import baglanti from './games/baglanti.js';
 import sayi from './games/sayi.js';
@@ -26,10 +30,13 @@ function show({ route: r, query }) {
   const g = gameByRoute(r);
   $$('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === (g ? g.id : r || 'home')));
   leaveLegacy(); leaveGame();
-  if (g && SMALL[g.id]) play(app, SMALL[g.id]);
+  const tarih = new URLSearchParams(query).get('tarih');
+  if (g && SMALL[g.id]) play(app, SMALL[g.id], isArchiveDate(tarih) ? { archive: tarih } : {});
   else if (g && enterLegacy(g.id, query)) { /* Alarm Kartı / Şeker Patlat */ }
   else if (r === 'siralama') renderLeaderboard(app);
+  else if (r === 'arsiv') renderArchive(app, query);
   else renderHome(app);
+  refreshInstallButton();
   window.scrollTo(0, 0);
 }
 
@@ -48,7 +55,12 @@ $$('a[data-nav]').forEach(a => { const id = a.dataset.nav, g = GAMES.find(x => x
 initModal();
 $('#btn-stats').addEventListener('click', () => showStats());
 $('#btn-help').addEventListener('click', () => { const g = gameByRoute(route); showHelp(g ? g.id : 'home'); });
-$$('[data-open]').forEach(b => b.addEventListener('click', () => b.dataset.open === 'about' ? showAbout() : showHelp('home')));
+$$('[data-open]').forEach(b => b.addEventListener('click', () => b.dataset.open === 'about' ? showAbout() : b.dataset.open === 'a11y' ? showA11y() : showHelp('home')));
+// Ana sayfadaki "Telefona ekle" düğmesi her çizimde yeniden oluşur
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-install]')) installNow(); });
+initA11y();
+initInstall();
+initAnalytics();
 
 // Sunucu bilgisi gelince ilgili parçaları tazele
 onChange(() => {

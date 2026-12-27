@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Burada Bir Oyun Var — Günlük Türkçe Zekâ ve Kelime Oyunları</title>
-  <meta name="claude:search" content="Burada Bir Oyun Var: her gün yenilenen beş Türkçe bulmaca ve oyun içeren bir oyun sitesi. Kelime gruplama, sayı bulmacası, bilgi yarışması, şeker eşleştirme ve kart oyunu oynanır, puan toplanır ve sıralama görülür. Sarı, mercan ve lacivert renkli, kalın çizgili, eğlenceli bir tasarımı var.">
+  <meta name="claude:search" content="Burada Bir Oyun Var: her gün yenilenen beş Türkçe bulmaca ve oyun içeren bir oyun sitesi. Kelime gruplama, sayı bulmacası, bilgi yarışması, şeker eşleştirme ve kart oyunu oynanır, puan toplanır, sıralama görülür ve geçmiş günlerin bulmacaları arşivden çözülür. Sarı, mercan ve lacivert renkli, kalın çizgili, eğlenceli bir tasarımı var.">
   <meta name="description" content="Her gün Türkiye saatiyle yenilenen 5 ücretsiz Türkçe oyun: Alarm Kartı, Bağlantı Kur, Sayı Avı, Günün 5'lisi ve Şeker Patlat. Puan kazan, maskeli genel sıralamada yerini al, serini koru!">
   <meta name="theme-color" content="#ffd23f">
   <meta name="robots" content="index, follow">
@@ -18,6 +18,9 @@
   <meta property="og:image" content="https://www.buradabiroyunvar.com/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Oyun Var">
   <link rel="preload" href="assets/fonts/baloo-2-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/games.css">
@@ -34,8 +37,10 @@
       } catch (e) {}
     })();
   </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://www.buradabiroyunvar.com/#site", "name": "Burada Bir Oyun Var", "url": "https://www.buradabiroyunvar.com/", "inLanguage": "tr", "description": "Her gün Türkiye saatiyle yenilenen 5 ücretsiz Türkçe oyun."}, {"@type": "ItemList", "name": "Günlük oyunlar", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Game", "name": "Alarm Kartı", "url": "https://www.buradabiroyunvar.com/alarm-karti", "description": "Karaktere soda içir, geğirten kaybeder! Günün maçında 3 bota karşı oyna ya da arkadaşlarınla 2–6 kişilik çevrimiçi oda kur.", "inLanguage": "tr", "isAccessibleForFree": true}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Game", "name": "Bağlantı Kur", "url": "https://www.buradabiroyunvar.com/baglanti-kur", "description": "16 Türkçe kelimeyi ortak özelliklerine göre 4 gruba ayır. Her gün yeni bulmaca, 4 hata hakkı.", "inLanguage": "tr", "isAccessibleForFree": true}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Game", "name": "Sayı Avı", "url": "https://www.buradabiroyunvar.com/sayi-avi", "description": "6 sayı ve dört işlemle hedef sayıya ulaş. Her gün yeni hedef.", "inLanguage": "tr", "isAccessibleForFree": true}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Game", "name": "Günün 5'lisi", "url": "https://www.buradabiroyunvar.com/gunun-beslisi", "description": "Dil, kültür ve mantıktan 5 hızlı soru. Her gün yeni sorular.", "inLanguage": "tr", "isAccessibleForFree": true}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Game", "name": "Şeker Patlat", "url": "https://www.buradabiroyunvar.com/seker-patlat", "description": "Aynı şekerleri eşleştir, özel şekerler ve kombolarla puan topla. 8×8 tahtada günün bölümü.", "inLanguage": "tr", "isAccessibleForFree": true}}]}]}</script>
 </head>
 <body>
+  <a class="skip" href="#app">İçeriğe geç</a>
   <header class="top">
     <div class="wrap top-in">
       <a class="brand" href="/" data-nav="home" aria-label="Burada Bir Oyun Var ana sayfa">
@@ -62,11 +67,14 @@
 
   <main id="app" class="app" tabindex="-1"><div class="wrap loading"><p>Oyunlar yükleniyor…</p></div></main>
 
+  <noscript><div class="wrap"><h1>Burada Bir Oyun Var</h1><p>Her gün Türkiye saatiyle yenilenen 5 ücretsiz Türkçe oyun. Oynamak için tarayıcında JavaScript'i aç.</p><ul><li><a href="/alarm-karti">Alarm Kartı</a>: Karaktere soda içir, geğirten kaybeder! Günün maçında 3 bota karşı oyna ya da arkadaşlarınla 2–6 kişilik çevrimiçi oda kur.</li><li><a href="/baglanti-kur">Bağlantı Kur</a>: 16 Türkçe kelimeyi ortak özelliklerine göre 4 gruba ayır. Her gün yeni bulmaca, 4 hata hakkı.</li><li><a href="/sayi-avi">Sayı Avı</a>: 6 sayı ve dört işlemle hedef sayıya ulaş. Her gün yeni hedef.</li><li><a href="/gunun-beslisi">Günün 5'lisi</a>: Dil, kültür ve mantıktan 5 hızlı soru. Her gün yeni sorular.</li><li><a href="/seker-patlat">Şeker Patlat</a>: Aynı şekerleri eşleştir, özel şekerler ve kombolarla puan topla. 8×8 tahtada günün bölümü.</li><li><a href="/arsiv">Geçmiş bulmacalar</a></li><li><a href="/siralama">Genel sıralama</a></li></ul></div></noscript>
   <footer class="foot">
     <div class="wrap foot-in">
       <span>Burada Bir Oyun Var · Her gün yeni Türkçe bulmacalar</span>
       <span class="foot-links">
+        <a class="link-btn" href="/arsiv" data-nav="arsiv">Geçmiş bulmacalar</a>
         <button type="button" class="link-btn" data-open="help">Nasıl oynanır?</button>
+        <button type="button" class="link-btn" data-open="a11y">Erişilebilirlik</button>
         <button type="button" class="link-btn" data-open="about">Hakkında</button>
       </span>
     </div>

@@ -23,8 +23,8 @@ export default {
   render(ctx) {
     const s = ctx.sess.state, p = ctx.data.sayi[s.idx], d = Math.abs(s.best - s.target);
     const hint = s.sel == null ? 'Bir sayı seç.' : !s.op ? 'Bir işlem seç.' : 'İkinci sayıyı seç.';
-    const tiles = '<div class="sy-tiles">' + s.tiles.map(t => '<button type="button" class="sy-tile' + (t.src ? '' : ' made') + (s.sel === t.id ? ' sel' : '') + '" data-tile="' + t.id + '"' + (s.finished ? ' disabled' : '') + '>' + t.v + '</button>').join('') + '</div>';
-    const ops = '<div class="sy-ops">' + OPS.map(o => '<button type="button" class="sy-op' + (s.op === o ? ' sel' : '') + '" data-op="' + o + '"' + (s.finished || s.sel == null ? ' disabled' : '') + ' aria-label="' + o + '">' + o + '</button>').join('') + '</div>';
+    const tiles = '<div class="sy-tiles">' + s.tiles.map(t => '<button type="button" class="sy-tile' + (t.src ? '' : ' made') + (s.sel === t.id ? ' sel' : '') + '" aria-pressed="' + (s.sel === t.id) + '" data-tile="' + t.id + '"' + (s.finished ? ' disabled' : '') + '>' + t.v + '</button>').join('') + '</div>';
+    const ops = '<div class="sy-ops">' + OPS.map(o => '<button type="button" class="sy-op' + (s.op === o ? ' sel' : '') + '" aria-pressed="' + (s.op === o) + '" data-op="' + o + '"' + (s.finished || s.sel == null ? ' disabled' : '') + ' aria-label="' + ({ '+': 'artı', '−': 'eksi', '×': 'çarpı', '÷': 'bölü' })[o] + '">' + o + '</button>').join('') + '</div>';
     const steps = '<div class="sy-steps">' + (s.steps.length ? s.steps.map(st => '<div>' + esc(st.text) + '</div>').join('') : '<p class="muted">İşlemlerin burada listelenecek.</p>') + '</div>';
     const controls = s.finished ? '' : '<div class="btn-row">' +
       '<button type="button" class="btn btn-ghost btn-sm" id="sy-undo"' + (s.history.length ? '' : ' disabled') + '>↩ Geri al</button>' +
@@ -41,7 +41,7 @@ export default {
         title: em + ' ' + label, big: String(s.best),
         lines: ['Hedef <strong>' + s.target + '</strong>' + (d ? ' · Fark: <strong>' + d + '</strong>' : ' · Tebrikler!') + (s.gaveUp ? ' · Pes ettin' : ''),
           '<strong>Örnek çözüm:</strong> ' + esc(p.solution), p.steps.map(esc).join(' · ')],
-        shareText: 'Sayı Avı ' + (ctx.sess.practice ? '(Serbest)' : '#' + puzzleNo(ctx.sess.date)) + '\nHedef: ' + s.target + ' · Sonuç: ' + s.best + '\n' + em + ' ' + label + (d ? ' (±' + d + ')' : '') + ' · ' + s.steps.length + ' işlem\n' + SITE
+        shareText: 'Sayı Avı ' + ctx.tag + '\nHedef: ' + s.target + ' · Sonuç: ' + s.best + '\n' + em + ' ' + label + (d ? ' (±' + d + ')' : '') + ' · ' + s.steps.length + ' işlem\n' + SITE
       });
       return;
     }

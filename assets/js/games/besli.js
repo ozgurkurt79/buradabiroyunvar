@@ -22,7 +22,7 @@ export default {
       ctx.mount(prog + '<div id="bs-result"></div>');
       ctx.result($('#bs-result'), {
         title: TITLES[s.score], big: s.score + '/5',
-        shareText: "Günün 5'lisi " + (ctx.sess.practice ? '(Serbest)' : '#' + puzzleNo(ctx.sess.date)) + '\n' + s.answers.map(a => a.correct ? '🟩' : '⬜').join('') + ' ' + s.score + '/5\n' + SITE
+        shareText: "Günün 5'lisi " + ctx.tag + '\n' + s.answers.map(a => a.correct ? '🟩' : '⬜').join('') + ' ' + s.score + '/5\n' + SITE
       });
       return;
     }

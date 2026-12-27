@@ -83,15 +83,17 @@ export function renderHome(app) {
     <h2>Günün özeti</h2>
     <p class="muted">${done > 0 ? `Bugün ${done} oyunu tamamladın. Sonucunu paylaş!` : 'Oyunları tamamladıkça günün özetini buradan paylaşabilirsin.'}</p>
     <button type="button" class="btn btn-dark" id="share-day"${done === 0 ? ' disabled' : ''}>📤 Günün özetini paylaş</button>
+    <div id="install-box" class="install-box" hidden><p><b>📲 Telefona ekle</b> Oyunlar ana ekrandaki simgeden açılsın, internet yokken de oynansın.</p><button type="button" class="btn btn-ghost btn-sm" data-install>Telefona ekle</button></div>
   </div>
 </section>
 <section class="wrap how">
   <h2>Nasıl işliyor?</h2>
   <div class="how-grid">
     <div><b>🕛 Her gün yeni</b>Bulmacalar Türkiye saatiyle gece yarısı değişir; herkes aynı gün aynı bulmacayı çözer.</div>
-    <div><b>🎲 Serbest oyna</b>Günün bulmacası bitince ek turlar oyna; günlük sonucun korunur.</div>
+    <div><b>🎲 Serbest oyna</b>Günün bulmacası bitince önceki günlerin bulmacalarından ek turlar oyna; günlük sonucun korunur.</div>
     <div><b>🔥 Seri</b>${DAILY_TOTAL} oyunu da bitirdiğin ardışık günler serini büyütür.</div>
     <div><b>⭐ Puan</b>Günün bulmacaları puan kazandırır; ${DAILY_TOTAL}/${DAILY_TOTAL} yaparsan +${BONUS} bonus.</div>
+    <div><b>📚 Arşiv</b>Kaçırdığın günleri <a href="${href('arsiv')}">geçmiş bulmacalar</a> sayfasında çöz.</div>
   </div>
 </section>`;
   $('#share-day').addEventListener('click', () => share(dayShareText(today)));

@@ -18,7 +18,7 @@ export default {
     const inGroup = w => s.solved.some(gi => pz.groups[gi].words.includes(w));
     const remaining = s.order.filter(w => !inGroup(w));
     const solved = s.solved.map(gi => { const g = pz.groups[gi]; return '<div class="bk-group l' + g.level + '"><b>' + esc(g.title) + '</b><span>' + g.words.map(esc).join(', ') + '</span></div>'; }).join('');
-    const grid = remaining.length ? '<div class="bk-grid">' + remaining.map(w => '<button type="button" class="bk-word' + (s.selected.includes(w) ? ' sel' : '') + '" data-word="' + esc(w) + '"' + (s.finished ? ' disabled' : '') + '>' + esc(w) + '</button>').join('') + '</div>' : '';
+    const grid = remaining.length ? '<div class="bk-grid">' + remaining.map(w => '<button type="button" class="bk-word' + (s.selected.includes(w) ? ' sel' : '') + '" aria-pressed="' + s.selected.includes(w) + '" data-word="' + esc(w) + '"' + (s.finished ? ' disabled' : '') + '>' + esc(w) + '</button>').join('') + '</div>' : '';
     const dots = [0, 1, 2, 3].map(i => '<i class="dot' + (i < 4 - s.mistakes ? '' : ' lost') + '"></i>').join('');
     const controls = s.finished ? '' : '<div class="bk-lives">Kalan hata hakkı: ' + dots + '</div><div class="btn-row">' +
       '<button type="button" class="btn btn-ghost btn-sm" id="bk-shuffle">🔀 Karıştır</button>' +
@@ -32,7 +32,7 @@ export default {
       const rows = s.history.filter(h => !h.revealed).map(h => h.wrong
         ? h.words.map(w => { const g = pz.groups.find(x => x.words.includes(w)); return EMOJI[g ? g.level : 0]; }).join('')
         : EMOJI[h.level].repeat(4));
-      const shareText = 'Bağlantı Kur ' + (ctx.sess.practice ? '(Serbest)' : '#' + puzzleNo(ctx.sess.date)) + (won ? '' : ' · ' + solvedByPlayer(s) + '/4') + '\n' + rows.join('\n') + '\n' + SITE;
+      const shareText = 'Bağlantı Kur ' + ctx.tag + (won ? '' : ' · ' + solvedByPlayer(s) + '/4') + '\n' + rows.join('\n') + '\n' + SITE;
       ctx.result($('#bk-result'), {
         title: won ? (s.mistakes === 0 ? '🌟 Kusursuz!' : '🎉 Tebrikler!') : '😔 Hata hakkın bitti',
         lines: [(won ? '4 grubu da buldun. ' : 'Doğru gruplar yukarıda gösterildi. ') + 'Hata sayısı: <strong>' + s.mistakes + '</strong>'],

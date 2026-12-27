@@ -1,0 +1,21 @@
+{
+  "name": "Burada Bir Oyun Var",
+  "short_name": "Oyun Var",
+  "description": "Her gün Türkiye saatiyle yenilenen 5 Türkçe oyun: Alarm Kartı, Bağlantı Kur, Sayı Avı, Günün 5'lisi ve Şeker Patlat.",
+  "lang": "tr",
+  "start_url": "/?kaynak=uygulama",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fff7d6",
+  "theme_color": "#ffd23f",
+  "icons": [
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Bağlantı Kur", "url": "/baglanti-kur", "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Sayı Avı", "url": "/sayi-avi", "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Günün 5'lisi", "url": "/gunun-beslisi", "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
