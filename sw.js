@@ -2,13 +2,13 @@
 // Sayfalar ve kod önce internetten alınır (her zaman güncel sürüm); internet yoksa son kopya kullanılır.
 // Yazı tipleri ve simgeler değişmediği için doğrudan önbellekten gelir.
 // Yeni bir sürüm yayınlarken SURUM değerini artır.
-const SURUM = 'bbov-v1';
+const SURUM = 'bbov-v2';
 const KABUK = [
   '/', '/index.html', '/manifest.webmanifest', '/data/games-data.js',
   '/assets/favicon.svg', '/assets/icons/icon-192.png',
   '/assets/css/base.css', '/assets/css/games.css', '/assets/css/alarm.css', '/assets/css/seker.css',
   '/assets/fonts/baloo-2-latin-wght-normal.woff2', '/assets/fonts/nunito-latin-wght-normal.woff2',
-  '/assets/legacy/alarm.js', '/assets/legacy/seker.js',
+  '/assets/legacy/alarm.js', '/assets/seker/logic.js', '/assets/seker/levels.js', '/assets/seker/art.js', '/assets/seker/fx.js', '/assets/seker/game.js',
   '/assets/js/main.js', '/assets/js/core/api.js', '/assets/js/core/config.js', '/assets/js/core/meta.js',
   '/assets/js/core/progress.js', '/assets/js/core/router.js', '/assets/js/core/store.js', '/assets/js/core/time.js',
   '/assets/js/core/ui.js', '/assets/js/core/a11y.js', '/assets/js/core/analytics.js',

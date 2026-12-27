@@ -9,7 +9,8 @@ https://www.buradabiroyunvar.com — günlük Türkçe zekâ ve kelime oyunları
   - `games/` Bağlantı Kur, Sayı Avı, Günün 5'lisi ve ortak oyun kabuğu
   - `pages/` ana sayfa ve sıralama
   - `ui/` hesap, yardım, istatistik
-- `assets/legacy/` Alarm Kartı ve Şeker Patlat motorları (değiştirilmedi)
+- `assets/legacy/` Alarm Kartı motoru (değiştirilmedi)
+- `assets/seker/` Şeker Patlat: kurallar, bölümler, çizimler, ses/efekt, ekran
 - `data/games-data.js` bulmaca verileri
 - `assets/css/`, `assets/fonts/` yeni tasarım (Baloo 2 + Nunito, OFL)
 
