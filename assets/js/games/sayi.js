@@ -72,7 +72,18 @@ export default {
     $$('[data-op]', ctx.app).forEach(b => b.addEventListener('click', () => { if (s.sel != null) { s.op = b.dataset.op; redo(); } }));
     $('#sy-undo').addEventListener('click', () => { const h = s.history.pop(); if (!h) return; Object.assign(s, { tiles: h.tiles, steps: h.steps, nextId: h.nextId, sel: null, op: null }); redo(); });
     $('#sy-reset').addEventListener('click', () => { Object.assign(s, { tiles: freshTiles(p), nextId: 6, steps: [], history: [], sel: null, op: null }); redo(); });
-    $('#sy-finish').addEventListener('click', () => { s.finished = true; redo(); });
-    $('#sy-giveup').addEventListener('click', () => { s.finished = true; s.gaveUp = true; redo(); });
+    // Günü yanlışlıkla bitirmemek için ikinci bir dokunuşla onay istenir
+    const confirmTap = (id, run) => {
+      const b = $(id);
+      b.addEventListener('click', () => {
+        if (b.dataset.sure) return run();
+        const text = b.textContent;
+        b.dataset.sure = '1'; b.textContent = 'Emin misin?';
+        const m = $('#sy-msg'); m.textContent = 'Bulmaca bitecek. Onaylamak için aynı düğmeye tekrar dokun.'; m.className = 'message warn';
+        setTimeout(() => { delete b.dataset.sure; b.textContent = text; if (m.textContent.startsWith('Bulmaca bitecek')) { m.textContent = hint; m.className = 'message'; } }, 3500);
+      });
+    };
+    confirmTap('#sy-finish', () => { s.finished = true; redo(); });
+    confirmTap('#sy-giveup', () => { s.finished = true; s.gaveUp = true; redo(); });
   }
 };

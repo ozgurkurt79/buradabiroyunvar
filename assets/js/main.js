@@ -23,13 +23,17 @@ import { renderKapi, leaveKapi } from './games/kapi.js';
 
 const SMALL = { baglanti, sayi, besli };
 const app = $('#app');
-let route = null, today = istanbulDate();
+let route = null, today = istanbulDate(), shown = false;
 
 function show({ route: r, query }) {
   route = r;
   setMeta(r);
   const g = gameByRoute(r);
-  $$('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === (g ? g.id : r || 'home')));
+  $$('[data-nav]').forEach(a => {
+    const on = a.dataset.nav === (g ? g.id : r || 'home');
+    a.classList.toggle('active', on);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
   leaveLegacy(); leaveGame(); leaveKapi();
   const tarih = new URLSearchParams(query).get('tarih');
   if (g && SMALL[g.id]) play(app, SMALL[g.id], isArchiveDate(tarih) ? { archive: tarih } : {});
@@ -40,6 +44,9 @@ function show({ route: r, query }) {
   else renderHome(app);
   refreshInstallButton();
   window.scrollTo(0, 0);
+  // Sayfa değişince klavye ve ekran okuyucu yeni içeriğin başına geçsin (ilk açılış hariç)
+  if (shown) app.focus({ preventScroll: true });
+  shown = true;
 }
 
 // Tema
@@ -74,7 +81,7 @@ onChange(() => {
 // Geri sayım ve gece yarısı yenilemesi
 setInterval(() => {
   const d = istanbulDate();
-  if (d !== today) { today = d; show(current()); toast('Yeni günün bulmacaları hazır! 🎉'); return; }
+  if (d !== today) { today = d; if (route !== 'dokuz-kapi') show(current()); toast('Yeni günün bulmacaları hazır! 🎉'); return; }
   const t = countdown();
   $$('.countdown-val').forEach(el => { el.textContent = t; });
 }, 1000);

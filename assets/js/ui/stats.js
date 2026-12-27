@@ -36,7 +36,7 @@ function body(tab) {
     h += grid([['Oynanan', f.length], ['Ort. doğru', dec(sum, f.length)], ['5/5', f.filter(([, s]) => s.score === 5).length], ['Toplam doğru', sum]]);
   } else if (tab === 'seker') {
     const f = finished('seker'), sc = f.map(([, s]) => s.score || 0), dist = [0, 0, 0, 0];
-    sc.forEach(x => dist[sekerStars(x)]++);
+    f.forEach(([d, s]) => dist[sekerStars(s.score || 0, d)]++);
     h += grid([['Oynanan', f.length], ['Ort. puan', f.length ? fmt(Math.round(sc.reduce((a, b) => a + b, 0) / f.length)) : '–'], ['En iyi puan', f.length ? fmt(Math.max(...sc)) : '–'], ['Hedef tamam (2★+)', dist[2] + dist[3]]]) + bars('Yıldız dağılımı', dist, ['0★', '1★', '2★', '3★']);
   }
   return h;

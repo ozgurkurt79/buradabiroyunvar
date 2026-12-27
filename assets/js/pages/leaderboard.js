@@ -13,7 +13,7 @@ const RULES = `<details class="panel rules"><summary>Puanlama nasıl hesaplanır
 <div><b>Bağlantı Kur</b><ul><li>0 hata: 100 · 1 hata: 85</li><li>2 hata: 70 · 3 hata: 55</li><li>Bitirememe: bulunan her grup 15</li></ul></div>
 <div><b>Sayı Avı</b><ul><li>Tam isabet: 100</li><li>±1–5: 75 · ±6–10: 50</li><li>±11–25: 25 · daha uzak: 0</li></ul></div>
 <div><b>Günün 5'lisi</b><ul><li>Her doğru cevap: 20</li><li>En fazla: 100</li></ul></div>
-<div><b>Şeker Patlat</b><ul><li>Günün bölümü: 25 hamle</li><li>3★ (3.400+): 100 · 2★ (2.400+): 80</li><li>1★ (1.600+): 60 · altı: 15–45</li></ul></div>
+<div><b>Şeker Patlat</b><ul><li>Günün bölümü: 25 hamle</li><li>3★ (12.000+): 100 · 2★ (8.000+): 80</li><li>1★ (5.000+): 60 · altı: 15–45</li></ul></div>
 </div><p class="note note-yellow">🏅 Aynı gün ${DAILY_TOTAL} oyunun hepsini bitirirsen <strong>+50 puan</strong>.</p>
 <p class="muted small">Yalnızca günün bulmacası (Alarm Kartı'nda günün maçı) puan kazandırır; her biri bir kez sayılır. Serbest turlar alıştırmadır. Günler Türkiye saatine göre, "Bu hafta" pazartesi başlar.</p></details>`;
 

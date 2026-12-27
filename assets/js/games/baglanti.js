@@ -59,22 +59,23 @@ export default {
         if (ov === 4) match = gi;
         best = Math.max(best, ov);
       });
-      s.selected = [];
       if (match >= 0) {
+        s.selected = [];
         s.solved.push(match); s.history.push({ level: pz.groups[match].level, words: sel });
         if (s.solved.length === 4) s.finished = true;
         ctx.save(); ctx.rerender();
         if (!s.finished) msg('Doğru! ' + pz.groups[match].title, 'good');
         return;
       }
-      const repeated = s.history.some(h => h.wrong && h.key === key);
+      // Aynı yanlış grup ikinci kez hak yemez. Seçim korunur ki tek kelime değiştirip yeniden denenebilsin.
+      if (s.history.some(h => h.wrong && h.key === key)) return msg('Bunu daha önce denedin! Hakkın eksilmedi.', 'warn');
       s.mistakes++; s.history.push({ wrong: true, key, words: sel });
       if (s.mistakes >= 4) {
         pz.groups.forEach((g, gi) => { if (!s.solved.includes(gi)) { s.solved.push(gi); s.history.push({ level: g.level, words: g.words, revealed: true }); } });
-        s.finished = true;
+        s.finished = true; s.selected = [];
       }
       ctx.save(); ctx.rerender();
-      msg(s.finished ? 'Hata hakkın bitti.' : repeated ? 'Bunu daha önce denedin!' : best === 3 ? '1 kelime uzaktasın!' : 'Yanlış grup.', 'warn');
+      msg(s.finished ? 'Hata hakkın bitti.' : best === 3 ? '1 kelime uzaktasın!' : 'Yanlış grup.', 'warn');
       if (!s.finished) $$('.bk-word', ctx.app).forEach(b => { if (sel.includes(b.dataset.word)) b.classList.add('shake'); });
     });
   }

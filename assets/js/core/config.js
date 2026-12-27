@@ -21,9 +21,9 @@ export const GAMES = [
     title: "Günün 5'lisi — Günlük 5 Soruluk Bilgi Yarışması",
     meta: "Günün 5'lisi: dil, kültür ve mantıktan 5 hızlı soru. Her gün yeni sorular, sonucunu arkadaşlarınla paylaş. Ücretsiz Türkçe bilgi yarışması." },
   { id: 'seker', route: 'seker-patlat', name: 'Şeker Patlat', color: '#ec4f9b', soft: '#fde0ee',
-    desc: 'Aynı şekerleri eşleştir, özel şekerler ve kombolarla puan topla! 8×8 tahta.',
-    title: 'Şeker Patlat — Şeker Eşleştirme Oyunu',
-    meta: 'Şeker Patlat: aynı şekerleri eşleştir, özel şekerler ve kombolarla puan topla. 8×8 tahtada günün bölümü. Ücretsiz Türkçe eşleştirme oyunu.' }
+    desc: 'Meyveleri eşleştir, özel meyveler ve kombolarla puan topla! 8×8 tahta.',
+    title: 'Şeker Patlat — Meyve Eşleştirme Oyunu',
+    meta: 'Şeker Patlat: aynı meyveleri eşleştir, özel meyveler ve kombolarla puan topla. 8×8 tahtada günün bölümü. Ücretsiz Türkçe eşleştirme oyunu.' }
 ];
 export const DAILY_TOTAL = GAMES.length;
 export const BONUS = 50;

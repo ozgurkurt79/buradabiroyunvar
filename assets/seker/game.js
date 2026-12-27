@@ -8,7 +8,8 @@
   var SITE = 'https://www.buradabiroyunvar.com';
   var N = 8, BLEED = 1, MAP_PAGE = 20;
   var DAILY_MOVES = 25;
-  var STARS = [1600, 2400, 3400];
+  var STARS = [5000, 8000, 12000];  // 28 Aralık 2026'dan itibaren; core/progress.js ile aynı tutulmalı
+  var OLD_STARS = [1600, 2400, 3400], NEW_STARS = STARS;
   var reduced = FX.reduced;
 
   var ctx = null;
@@ -58,6 +59,7 @@
 
   function loadDaily() {
     var d = ctx.today();
+    STARS = d < '2026-12-28' ? OLD_STARS : NEW_STARS;
     var rec = lsGet('d:seker:' + d, null);
     var seed = L.hashStr('seker-patlat:' + d + ':' + ctx.puzzleNo(d));
     var S = L.create({ rng: L.mulberry32(seed) });

@@ -4,6 +4,7 @@
 import { istanbulDate, turkishDate, countdown } from '../core/time.js';
 import { syncScores } from '../core/api.js';
 import { share } from '../core/ui.js';
+import { get, set } from '../core/store.js';
 import { showHelp } from '../ui/help.js';
 import { puzzleNo, pointsBanner, withPoints, bindLogin } from './shell.js';
 
@@ -42,8 +43,31 @@ export function initLegacy() {
 }
 export const hasEngine = id => !!(ENGINES[id] && ENGINES[id]());
 
+// Alarm Kartı: bot soda içirirken sayfadan ya da sekmeden çıkılırsa kayıtlı maç o anda kalıyor ve bot bir daha
+// devam etmiyordu. Açmadan önce botun oynadığı kartı eline geri veriyoruz; bot turunu baştan oynuyor.
+function fixStuckAlarm() {
+  const fix = m => {
+    const pe = m && m.phase === 'press' && m.pending;
+    const bot = pe && m.players[pe.player];
+    if (!bot || !bot.bot) return false;
+    if (m.discard.length) { // boşsa deste yeni karılmıştır: oynanan kart zaten destede, el olduğu gibi kalır
+      if (bot.hand.length >= 4) m.deck.push(bot.hand.pop());
+      bot.hand.push(m.discard.pop());
+    }
+    m.presses = Math.max(0, m.presses - (pe.total - pe.left));
+    m.turn = pe.player; m.pending = null; m.phase = 'play'; m.lastCard = null;
+    return true;
+  };
+  const key = 'd:alarm:' + istanbulDate(), day = get(key);
+  if (day && fix(day.match)) set(key, day);
+  const free = get('alarm:free:bots');
+  if (fix(free)) set('alarm:free:bots', free);
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-ak-mode], [data-ak-go]')) fixStuckAlarm(); }, true);
+
 export function enterLegacy(id, query) {
   leaveLegacy();
+  if (id === 'alarm') fixStuckAlarm();
   const e = ENGINES[id] && ENGINES[id]();
   if (!e) return false;
   active = id;
